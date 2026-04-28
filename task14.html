@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .box {
+            padding: 15px;
+            margin: 10px;
+            border: 2px solid black;
+        }
+        .highlight {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">DOM Manipulation Example</h1>
+
+    <p id="text">This is original text.</p>
+
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="changeStyle()">Change Style</button>
+    <button onclick="addElement()">Add Element</button>
+    <button onclick="removeElement()">Remove Element</button>
+
+    <div id="container"></div>
+
+    <script>
+        // 1. Change text
+        function changeText() {
+            document.getElementById("text").textContent = "Text has been changed!";
+        }
+
+        // 2. Change style
+        function changeStyle() {
+            document.getElementById("text").classList.toggle("highlight");
+        }
+
+        // 3. Add new element
+        function addElement() {
+            let newDiv = document.createElement("div");
+            newDiv.textContent = "New Element Added!";
+            newDiv.className = "box";
+            newDiv.id = "newElement";
+            document.getElementById("container").appendChild(newDiv);
+        }
+
+        // 4. Remove element
+        function removeElement() {
+            let element = document.getElementById("newElement");
+            if (element) {
+                element.remove();
+            } else {
+                alert("No element to remove!");
+            }
+        }
+    </script>
+
+</body>
+</html>
